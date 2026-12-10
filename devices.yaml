@@ -7,9 +7,9 @@ devices:
     secret: secret
     conn_timeout: 15
     disabled_algorithms:
-      pubkeys: []
-      kex: []
-      ciphers: []
+      pubkeys:
+        - rsa-sha2-256
+        - rsa-sha2-512
 
   - name: R2
     device_type: cisco_ios
@@ -19,9 +19,9 @@ devices:
     secret: secret
     conn_timeout: 15
     disabled_algorithms:
-      pubkeys: []
-      kex: []
-      ciphers: []
+      pubkeys:
+        - rsa-sha2-256
+        - rsa-sha2-512
 
   - name: SW1
     device_type: cisco_ios
@@ -31,6 +31,6 @@ devices:
     secret: secret
     conn_timeout: 15
     disabled_algorithms:
-      pubkeys: []
-      kex: []
-      ciphers: []
+      pubkeys:
+        - rsa-sha2-256
+        - rsa-sha2-512

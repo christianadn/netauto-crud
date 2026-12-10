@@ -1,13 +1,23 @@
 import os
 from datetime import datetime
+import paramiko
 from netmiko import ConnectHandler
 from netmiko.exceptions import NetmikoTimeoutException, NetmikoAuthenticationException
+
+# Allow legacy Diffie-Hellman group1-sha1 used by older EVE-NG Cisco IOS images
+paramiko.Transport._preferred_kex = (
+    "diffie-hellman-group14-sha1",
+    "diffie-hellman-group1-sha1",
+    "diffie-hellman-group-exchange-sha1",
+    "diffie-hellman-group-exchange-sha256",
+)
 
 
 class NetworkCRUDManager:
     def __init__(self, device_params: dict):
         self.device_name = device_params.get("name", device_params["host"])
         self.conn_params = {k: v for k, v in device_params.items() if k != "name"}
+        self.conn_params.setdefault("allow_agent", False)
         self.connection = None
 
     def connect(self) -> bool:
