@@ -1,0 +1,36 @@
+devices:
+  - name: R1
+    device_type: cisco_ios
+    host: 192.168.56.101
+    username: admin
+    password: secret
+    secret: secret
+    conn_timeout: 15
+    disabled_algorithms:
+      pubkeys: []
+      kex: []
+      ciphers: []
+
+  - name: R2
+    device_type: cisco_ios
+    host: 192.168.56.102
+    username: admin
+    password: secret
+    secret: secret
+    conn_timeout: 15
+    disabled_algorithms:
+      pubkeys: []
+      kex: []
+      ciphers: []
+
+  - name: SW1
+    device_type: cisco_ios
+    host: 192.168.56.103
+    username: admin
+    password: secret
+    secret: secret
+    conn_timeout: 15
+    disabled_algorithms:
+      pubkeys: []
+      kex: []
+      ciphers: []

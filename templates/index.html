@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetAuto CRUD Dashboard (Netmiko)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Network Automation CRUD Controller</h1>
+        <span class="badge">EVE-NG + Netmiko SSHv2</span>
+    </header>
+
+    <div class="inventory-list">
+        {% for d in devices %}
+        <div class="dev-pill"><strong>{{ d.name }}</strong> &bull; {{ d.host }} ({{ d.device_type }})</div>
+        {% endfor %}
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Execute CRUD Operation</h2>
+            <form method="POST">
+                <label for="target">Target Device(s)</label>
+                <select name="target" id="target">
+                    <option value="ALL" {% if selected_target == 'ALL' %}selected{% endif %}>ALL Devices (Simultaneous Batch)</option>
+                    {% for d in devices %}
+                    <option value="{{ d.name }}" {% if selected_target == d.name %}selected{% endif %}>{{ d.name }} ({{ d.host }})</option>
+                    {% endfor %}
+                </select>
+
+                <label for="operation">CRUD Action</label>
+                <select name="operation" id="operation">
+                    <option value="1" {% if selected_op == '1' %}selected{% endif %}>1. [CREATE] Provision Loopback Interface</option>
+                    <option value="2" {% if selected_op == '2' %}selected{% endif %}>2. [CREATE] Add Static Route</option>
+                    <option value="3" {% if selected_op == '3' %}selected{% endif %}>3. [READ] Show Interfaces & Routing Table</option>
+                    <option value="4" {% if selected_op == '4' %}selected{% endif %}>4. [READ] Backup Running-Config (.txt)</option>
+                    <option value="5" {% if selected_op == '5' %}selected{% endif %}>5. [UPDATE] Modify Loopback IP & Description</option>
+                    <option value="6" {% if selected_op == '6' %}selected{% endif %}>6. [UPDATE] Toggle Interface State (Shut/No Shut)</option>
+                    <option value="7" {% if selected_op == '7' %}selected{% endif %}>7. [DELETE] Remove Loopback Interface</option>
+                    <option value="8" {% if selected_op == '8' %}selected{% endif %}>8. [DELETE] Remove Static Route</option>
+                </select>
+
+                <div class="row">
+                    <div>
+                        <label>Loopback Number</label>
+                        <input type="text" name="lo_num" value="100" placeholder="e.g. 100">
+                    </div>
+                    <div>
+                        <label>2nd IP Octet (10.X.dev.1)</label>
+                        <input type="text" name="octet" value="10" placeholder="e.g. 10 or 20">
+                    </div>
+                </div>
+
+                <label>Interface Description</label>
+                <input type="text" name="desc" value="Automated_Netmiko_CRUD">
+
+                <div class="row">
+                    <div>
+                        <label>Static Route Network</label>
+                        <input type="text" name="dest_net" value="172.16.0.0">
+                    </div>
+                    <div>
+                        <label>Subnet Mask</label>
+                        <input type="text" name="dest_mask" value="255.255.0.0">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div>
+                        <label>Next-Hop IP</label>
+                        <input type="text" name="next_hop" value="192.168.56.1">
+                    </div>
+                    <div>
+                        <label>Toggle Interface / State</label>
+                        <select name="intf_state">
+                            <option value="no shutdown">no shutdown (UP)</option>
+                            <option value="shutdown">shutdown (DOWN)</option>
+                        </select>
+                        <input type="hidden" name="intf_name" value="Loopback100">
+                    </div>
+                </div>
+
+                <button type="submit">Run Automation Task</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Live SSH Console & Verification Output</h2>
+            <pre>{% if output %}{{ output }}{% else %}Ready. Select a target device and CRUD action, then click "Run Automation Task" to execute via SSH...{% endif %}</pre>
+        </div>
+    </div>
+</div>
+</body>
+</html>
